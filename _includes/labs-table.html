@@ -1,0 +1,17 @@
+<div class="table-wrap lab-wrap">
+  <table class="lab-table">
+    <thead>
+      <tr><th>Lab / machine</th><th>Platform</th><th>Status</th><th>Writeup</th></tr>
+    </thead>
+    <tbody>
+      {%- for l in site.data.labs -%}
+      <tr>
+        <td class="lab-name">{{ l.name }}</td>
+        <td>{{ l.platform }}</td>
+        <td><span class="status {{ l.status | downcase | replace: ' ', '-' }}">{{ l.status }}</span></td>
+        <td>{% if l.writeup and l.writeup != "" %}<a href="{{ '/writeups/' | append: l.writeup | append: '/' | relative_url }}">Read &rarr;</a>{% else %}<span class="muted">Not yet</span>{% endif %}</td>
+      </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</div>

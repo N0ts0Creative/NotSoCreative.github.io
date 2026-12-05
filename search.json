@@ -1,0 +1,25 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+[
+{%- assign docs = site.pages | where_exp: "p", "p.path contains 'methodology/'" | concat: site.writeups -%}
+{%- for p in docs -%}
+  {%- if p.path contains 'methodology/' -%}
+    {%- assign secname = "Methodology" -%}
+    {%- for s in site.data.sections -%}
+      {%- assign prefix = s.dir | remove_first: "/" -%}
+      {%- if p.path contains prefix -%}{%- assign secname = s.title -%}{%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign secname = "Writeups" -%}
+  {%- endif -%}
+  {
+    "title": {{ p.title | jsonify }},
+    "url": {{ p.url | relative_url | jsonify }},
+    "section": {{ secname | jsonify }},
+    "text": {{ p.content | strip_html | normalize_whitespace | truncate: 600 | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

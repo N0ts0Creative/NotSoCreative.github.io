@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{%- assign pages_total = site.pages | where_exp: "p", "p.path contains 'methodology/'" | size -%}
+{%- assign writeups_total = site.writeups | size -%}
+{%- assign labs_done = site.data.labs | where: "status", "Completed" | size -%}
+{%- assign labs_total = site.data.labs | size -%}
+
+<section class="home-hero container">
+  <div class="hero-text">
+    <span class="eyebrow">~/notes <i class="caret"></i></span>
+    <h1 class="hero-title">Don't worry, I can also <mark>hack</mark> <del>u</del> the lab boxes.</h1>
+    <p class="hero-sub">A methodology built from my CPTS path, plus writeups of the labs I've solved. Every step has the command, the decision behind it and the defensive fix.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="{{ '/methodology/' | relative_url }}">Start with the methodology &rarr;</a>
+      <a class="btn" href="{{ '/writeups/' | relative_url }}">Browse writeups</a>
+    </div>
+  </div>
+
+  <aside class="hero-card" aria-label="At a glance">
+    <dl class="stats">
+      <div class="stat"><dt>NAME</dt><dd>{{ site.title }}</dd></div>
+      <div class="stat"><dt>ROLE</dt><dd>Pentester in training</dd></div>
+      <div class="stat"><dt>METHOD PAGES</dt><dd>{{ pages_total }}</dd></div>
+      <div class="stat"><dt>WRITEUPS</dt><dd>{{ writeups_total }}</dd></div>
+      <div class="stat"><dt>LABS SOLVED</dt><dd>{{ labs_done }} / {{ labs_total }}</dd></div>
+      <div class="stat"><dt>TARGET</dt><dd class="hl">CPTS</dd></div>
+    </dl>
+  </aside>
+</section>
+
+<section class="container home-block">
+  <h2 class="section-label"><span>METHODOLOGY</span></h2>
+  <p class="block-intro">Work the phases in order, and loop back whenever a new credential or host changes the picture.</p>
+  <div class="cards">
+    {% for s in site.data.sections %}
+      {%- assign prefix = s.dir | remove_first: "/" -%}
+      {%- assign n = site.pages | where_exp: "p", "p.path contains prefix" | size -%}
+      <a class="sec-card" href="{{ s.dir | relative_url }}">
+        <span class="sec-num">{{ s.num }}</span>
+        <h3 class="sec-title">{{ s.title }}</h3>
+        <p class="sec-desc">{{ s.desc }}</p>
+        <span class="sec-count">{{ n }} pages &rarr;</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container home-block">
+  <h2 class="section-label"><span>LABS &amp; WRITEUPS</span></h2>
+  {% include labs-table.html %}
+  {% if writeups_total > 0 %}
+    <h3 class="sub-label">Latest writeups</h3>
+    {% include writeup-list.html limit=3 %}
+  {% endif %}
+</section>

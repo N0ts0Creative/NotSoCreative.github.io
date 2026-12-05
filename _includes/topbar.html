@@ -1,0 +1,22 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="prompt">~/</span>{{ site.title | downcase }}</a>
+    <nav class="topnav" aria-label="Primary">
+      {% for item in site.data.nav %}
+        {%- assign active = false -%}
+        {%- if item.url == '/' -%}
+          {%- if page.url == '/' -%}{%- assign active = true -%}{%- endif -%}
+        {%- elsif page.url contains item.url -%}
+          {%- assign active = true -%}
+        {%- endif -%}
+        <a href="{{ item.url | relative_url }}"{% if active %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+    <button class="search-btn" type="button" data-search-open aria-haspopup="dialog">
+      <span>Search</span><kbd>/</kbd>
+    </button>
+  </div>
+</header>

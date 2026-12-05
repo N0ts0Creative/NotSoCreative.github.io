@@ -1,0 +1,62 @@
+# Sidebar and home-page sections, in phase order from the methodology overview.
+# dir must match the folder name under methodology/ (or writeups/).
+- num: "01"
+  title: Recon
+  dir: /methodology/recon/
+  desc: Map the attack surface from public sources without touching the target.
+- num: "02"
+  title: Network scanning
+  dir: /methodology/network-scanning/
+  desc: Host discovery, port states, service versions and scan tuning.
+- num: "03"
+  title: Service enumeration
+  dir: /methodology/service-enumeration/
+  desc: Go deep on every exposed service, not just the web ports.
+- num: "04"
+  title: Web application
+  dir: /methodology/web-app/
+  desc: Content discovery, parameter fuzzing, injection and file handling.
+- num: "05"
+  title: Web attacks
+  dir: /methodology/web-attacks/
+  desc: IDOR, XXE, verb tampering and logic flaws.
+- num: "06"
+  title: Common apps
+  dir: /methodology/common-apps/
+  desc: Fingerprinting and attacking known platforms such as WordPress, Tomcat and Jenkins.
+- num: "07"
+  title: Service attacks
+  dir: /methodology/services-attacks/
+  desc: Attacking SMB, RDP, FTP, DNS, email and database services.
+- num: "08"
+  title: Passwords
+  dir: /methodology/passwords/
+  desc: Spraying, cracking and hunting for credentials across hosts and files.
+- num: "09"
+  title: Shells and transfers
+  dir: /methodology/shells-and-transfers/
+  desc: Catching shells, stabilising them and moving files onto targets.
+- num: "10"
+  title: Linux privilege escalation
+  dir: /methodology/privesc-linux/
+  desc: Sudo, SUID, capabilities, cron, containers and kernel exploits.
+- num: "11"
+  title: Windows privilege escalation
+  dir: /methodology/privesc-windows/
+  desc: Privileges, services, tokens, credential theft and UAC.
+- num: "12"
+  title: Lateral movement
+  dir: /methodology/lateral-movement/
+  desc: Pass-the-hash, pass-the-ticket and certificate-based movement.
+- num: "13"
+  title: Pivoting
+  dir: /methodology/pivoting/
+  desc: SSH, Chisel, Ligolo-style tunnels and multi-hop routing.
+- num: "14"
+  title: Active Directory
+  dir: /methodology/active-directory/
+  desc: Enumeration, Kerberos attacks, ACL abuse, DCSync and trusts.
+- num: "15"
+  title: Reference
+  dir: /methodology/reference/
+  desc: Port tables, hashcat modes and MITRE ATT&CK mapping.

@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────
+#  SITE SETTINGS  (edit these first)
+# ─────────────────────────────────────────────
+title: Ansh
+tagline: Aspiring Pentester & CPTS Candidate
+description: Methodology, lab writeups and cheat sheets from my HTB CPTS journey. Recon, web, privilege escalation, Active Directory and more.
+
+# Your GitHub Pages address, e.g. https://octocat.github.io
+url: "https://notsocreative.github.io"
+baseurl: ""            # empty for a NotSoCreative.github.io repo
+lang: en
+timezone: Asia/Kolkata
+
+# Social links (leave a value empty to hide it)
+social:
+  github: "https://github.com/Getting-Nowhere"
+  x: ""
+  linkedin: ""
+
+# ─────────────────────────────────────────────
+#  BUILD SETTINGS  (no need to touch)
+# ─────────────────────────────────────────────
+permalink: /posts/:title/
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: true
+
+# Lab writeups live in _writeups/ and render at /writeups/<file-name>/
+collections:
+  writeups:
+    output: true
+    permalink: /writeups/:slug/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - node_modules
+  - vendor
+  - .gitignore
+
+defaults:
+  - scope:
+      path: "methodology"
+    values:
+      layout: book
+  - scope:
+      path: "writeups"
+    values:
+      layout: book
+  - scope:
+      type: "writeups"
+    values:
+      layout: writeup
+      toc: true

@@ -1,0 +1,94 @@
+---
+layout: default
+---
+{%- comment -%} Reading order = each section's overview, then its pages, then writeups. Drives prev/next. {%- endcomment -%}
+{%- assign order = "" | split: "" -%}
+{%- for s in site.data.sections -%}
+  {%- assign prefix = s.dir | remove_first: "/" -%}
+  {%- assign items = site.pages | where_exp: "p", "p.path contains prefix" | sort: "title" -%}
+  {%- assign idx = items | where: "name", "index.md" -%}
+  {%- assign rest = items | where_exp: "p", "p.name != 'index.md'" -%}
+  {%- assign order = order | concat: idx | concat: rest -%}
+{%- endfor -%}
+{%- assign order = order | concat: site.writeups -%}
+
+{%- assign prev_p = nil -%}
+{%- assign next_p = nil -%}
+{%- assign seen = false -%}
+{%- for p in order -%}
+  {%- if p.url == page.url -%}
+    {%- assign seen = true -%}
+  {%- elsif seen -%}
+    {%- if next_p == nil -%}{%- assign next_p = p -%}{%- endif -%}
+  {%- else -%}
+    {%- assign prev_p = p -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign crumb_sec = nil -%}
+{%- for s in site.data.sections -%}
+  {%- if page.url contains s.dir -%}{%- assign crumb_sec = s -%}{%- endif -%}
+{%- endfor -%}
+{%- assign in_writeups = false -%}
+{%- if page.url contains "/writeups/" or page.layout == "writeup" -%}{%- assign in_writeups = true -%}{%- endif -%}
+
+{%- assign words = content | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | plus: 1 -%}
+
+<div class="book{% if page.toc == false %} no-toc{% endif %}">
+  <aside class="sidebar" id="sidebar" aria-label="Book navigation">
+    {% include sidebar.html %}
+  </aside>
+
+  <article class="doc" id="doc">
+    <div class="doc-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        {%- if in_writeups -%}
+          <i>/</i> <a href="{{ '/writeups/' | relative_url }}">Writeups</a>
+        {%- elsif crumb_sec -%}
+          <i>/</i> <a href="{{ '/methodology/' | relative_url }}">Methodology</a>
+          <i>/</i> <a href="{{ crumb_sec.dir | relative_url }}">{{ crumb_sec.title }}</a>
+        {%- elsif page.url contains "/methodology/" -%}
+          <i>/</i> <a href="{{ '/methodology/' | relative_url }}">Methodology</a>
+        {%- endif -%}
+      </nav>
+
+      <header class="doc-head">
+        <h1 class="doc-title">{{ page.title }}</h1>
+        {% if page.subtitle %}<p class="doc-sub">{{ page.subtitle }}</p>{% endif %}
+        <div class="doc-meta">
+          <span>{{ mins }} MIN READ</span>
+          {% if page.date %}<span class="sep">/</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time>{% endif %}
+        </div>
+      </header>
+
+      <div class="doc-content post-content" id="content">
+        {{ content }}
+      </div>
+
+      <nav class="pager" aria-label="Previous and next">
+        {% if prev_p %}
+          <a class="pager-card prev" href="{{ prev_p.url | relative_url }}">
+            <span class="pager-dir">&larr; PREVIOUS</span>
+            <strong>{{ prev_p.title }}</strong>
+          </a>
+        {% else %}<span></span>{% endif %}
+        {% if next_p %}
+          <a class="pager-card next" href="{{ next_p.url | relative_url }}">
+            <span class="pager-dir">NEXT &rarr;</span>
+            <strong>{{ next_p.title }}</strong>
+          </a>
+        {% else %}<span></span>{% endif %}
+      </nav>
+
+    </div>
+  </article>
+
+  {% if page.toc != false %}
+    <aside class="rail" aria-label="On this page">
+      <div class="rail-label">ON THIS PAGE</div>
+      <nav id="toc"></nav>
+    </aside>
+  {% endif %}
+</div>

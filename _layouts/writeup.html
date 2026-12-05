@@ -1,0 +1,12 @@
+---
+layout: book
+---
+<div class="writeup-meta">
+  {% if page.lab %}<span class="pill accent">{{ page.lab }}</span>{% endif %}
+  {% if page.platform %}<span class="pill">{{ page.platform }}</span>{% endif %}
+  {% if page.difficulty %}<span class="pill diff-{{ page.difficulty | downcase }}">{{ page.difficulty }}</span>{% endif %}
+  {% if page.os %}<span class="pill">{{ page.os }}</span>{% endif %}
+  {% for t in page.tags %}<span class="pill tag-pill">#{{ t }}</span>{% endfor %}
+</div>
+
+{{ content }}

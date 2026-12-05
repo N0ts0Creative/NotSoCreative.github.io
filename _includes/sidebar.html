@@ -1,0 +1,39 @@
+<div class="side-head">
+  <a class="side-title" href="{{ '/' | relative_url }}">{{ site.title | upcase }} <span class="side-sub">CPTS NOTES</span></a>
+  <button class="search-btn compact" type="button" data-search-open aria-haspopup="dialog">
+    <span>Search</span><kbd>/</kbd>
+  </button>
+</div>
+
+<nav class="tree" aria-label="Table of contents">
+  <a class="tree-top{% if page.url == '/methodology/' %} active{% endif %}" href="{{ '/methodology/' | relative_url }}">Methodology overview</a>
+
+  {%- for s in site.data.sections -%}
+    {%- assign prefix = s.dir | remove_first: "/" -%}
+    {%- assign items = site.pages | where_exp: "p", "p.path contains prefix" | sort: "title" -%}
+    {%- assign idx = items | where: "name", "index.md" | first -%}
+    {%- assign rest = items | where_exp: "p", "p.name != 'index.md'" -%}
+    <details class="tree-sec"{% if page.url contains s.dir %} open{% endif %}>
+      <summary><span class="num">{{ s.num }}</span><span class="name">{{ s.title }}</span><span class="cnt">{{ rest.size }}</span></summary>
+      <ul>
+        {%- if idx -%}
+          <li><a class="ov{% if page.url == idx.url %} active{% endif %}" href="{{ idx.url | relative_url }}">Overview</a></li>
+        {%- endif -%}
+        {%- for p in rest -%}
+          <li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} class="active" aria-current="page"{% endif %}>{{ p.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </details>
+  {%- endfor -%}
+
+  <details class="tree-sec writeups-sec"{% if page.url contains '/writeups/' or page.layout == 'writeup' %} open{% endif %}>
+    <summary><span class="num">W</span><span class="name">Lab writeups</span><span class="cnt">{{ site.writeups.size }}</span></summary>
+    <ul>
+      {%- for w in site.writeups | sort: "title" -%}
+        <li><a href="{{ w.url | relative_url }}"{% if page.url == w.url %} class="active" aria-current="page"{% endif %}>{{ w.title }}</a></li>
+      {%- else -%}
+        <li class="empty">No writeups yet</li>
+      {%- endfor -%}
+    </ul>
+  </details>
+</nav>
