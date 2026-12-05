@@ -57,6 +57,10 @@
   dir: /methodology/active-directory/
   desc: Enumeration, Kerberos attacks, ACL abuse, DCSync and trusts.
 - num: "15"
+  title: AD enumeration and attacks
+  dir: /methodology/ad-enumeration/
+  desc: The full AD workflow, from external recon to DCSync, with a command reference.
+- num: "16"
   title: Reference
   dir: /methodology/reference/
   desc: Port tables, hashcat modes and MITRE ATT&CK mapping.
