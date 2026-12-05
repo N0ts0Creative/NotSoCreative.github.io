@@ -52,3 +52,47 @@
   .field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){.field-grid,.doc-inner .field-grid{grid-template-columns:1fr}.doc-head{padding:18px}.field-home{padding-top:18px}.topbar-inner{gap:0}}
+
+/* Give the outline its own inset and a scrollable viewport on wide screens. */
+.book .rail {
+  min-width: 0;
+  padding: 24px clamp(14px, 1.4vw, 24px);
+  overflow-wrap: anywhere;
+}
+.rail summary {
+  margin: 0;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.rail details[open] > nav { margin-top: 12px; }
+@media (min-width: 1081px) {
+  .book:not(.no-toc) {
+    grid-template-columns: clamp(220px, 18vw, 280px) minmax(0, 1fr) clamp(220px, 17vw, 288px);
+  }
+  .book > .sidebar { grid-column: 1; grid-row: 1; }
+  .book > .doc { grid-column: 2; grid-row: 1; }
+  .book > .rail {
+    grid-column: 3;
+    grid-row: 1;
+    height: calc(100vh - var(--topbar-h));
+    height: calc(100dvh - var(--topbar-h));
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+@media (max-width: 1080px) {
+  .book > .rail {
+    display: block;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin: 20px 20px 0;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+  }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .book > .sidebar { grid-column: 1; grid-row: 1 / span 2; }
+  .book > .rail, .book > .doc { grid-column: 2; }
+  .book > .rail { margin-inline: 40px; }
+}

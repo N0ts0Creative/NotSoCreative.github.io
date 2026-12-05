@@ -40,6 +40,15 @@ layout: default
     {% include sidebar.html %}
   </aside>
 
+  {% if page.toc != false %}
+    <aside class="rail" aria-label="Page outline">
+      <details open>
+        <summary class="rail-label">On this page</summary>
+        <nav id="toc" aria-label="Section links"></nav>
+      </details>
+    </aside>
+  {% endif %}
+
   <article class="doc" id="doc">
     <div class="doc-inner">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -90,10 +99,5 @@ layout: default
     </div>
   </article>
 
-  {% if page.toc != false %}
-    <aside class="rail" aria-label="On this page">
-      <div class="rail-label">ON THIS PAGE</div>
-      <nav id="toc"></nav>
-    </aside>
-  {% endif %}
+
 </div>
