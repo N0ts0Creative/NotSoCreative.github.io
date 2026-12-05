@@ -6,8 +6,8 @@ tagline: Aspiring Pentester & CPTS Candidate
 description: Methodology, lab writeups and cheat sheets from my HTB CPTS journey. Recon, web, privilege escalation, Active Directory and more.
 
 # Your GitHub Pages address, e.g. https://octocat.github.io
-url: "https://notsocreative.github.io"
-baseurl: ""            # empty for a NotSoCreative.github.io repo
+url: "https://getting-nowhere.github.io"
+baseurl: "/NotSoCreative.github.io"            # empty for a NotSoCreative.github.io repo
 lang: en
 timezone: Asia/Kolkata
 
