@@ -1,0 +1,14 @@
+{% assign entry = include.entry %}
+{% assign cover_index = include.index | modulo: 3 %}
+{% assign covers = 'atlas,orbital,relay' | split: ',' %}
+{% assign image = covers[cover_index] | prepend: '/assets/fieldnotes/' | append: '.webp' %}
+<a class="field-card" href="{{ entry.dir | default: entry.url | relative_url | escape }}" data-kind="{{ include.kind | escape }}" data-topic="{{ include.topic | escape }}">
+  <div class="field-cover"><img src="{{ image | relative_url }}" width="720" height="390" loading="lazy" alt=""></div>
+  <div class="field-copy">
+    <span class="field-tag">{{ include.topic | default: include.kind | escape }}</span>
+    <h2>{{ entry.title | escape }}</h2>
+    {% assign summary = entry.desc | default: entry.description | default: entry.subtitle | default: entry.excerpt %}
+    {% if summary %}<p>{{ summary | strip_html | normalize_whitespace | truncate: 170 | escape }}</p>{% endif %}
+    <div class="field-foot"><span>{{ include.kind }}</span>{% if entry.date %}<time>{{ entry.date | date: '%d %b %Y' }}</time>{% else %}<span>Open section</span>{% endif %}</div>
+  </div>
+</a>

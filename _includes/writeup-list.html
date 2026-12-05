@@ -1,16 +1,10 @@
-{%- assign list = site.writeups | sort: "date" | reverse -%}
-{%- if include.limit -%}{%- assign list = list | slice: 0, include.limit -%}{%- endif -%}
-<ul class="writeup-list">
-  {%- for w in list -%}
-  <li>
-    <a class="wu-card" href="{{ w.url | relative_url }}">
-      <span class="wu-lab">{{ w.lab | default: w.platform }}</span>
-      <strong class="wu-title">{{ w.title }}</strong>
-      {% if w.description %}<span class="wu-desc">{{ w.description }}</span>{% endif %}
-      <span class="wu-meta">{% if w.difficulty %}{{ w.difficulty }} <i>/</i> {% endif %}{{ w.date | date: "%d %b %Y" }}</span>
-    </a>
-  </li>
-  {%- else -%}
-  <li class="empty">No writeups published yet.</li>
-  {%- endfor -%}
-</ul>
+{% assign labs = site.writeups | sort: 'date' | reverse %}
+{% if include.limit %}{% assign labs = labs | slice: 0, include.limit %}{% endif %}
+<div class="field-grid">
+  {% for entry in labs %}
+    {% assign topic = entry.platform | default: entry.lab %}
+    {% include field-card.html entry=entry kind='Writeups' topic=topic index=forloop.index0 %}
+  {% else %}
+    <p>No writeups published yet.</p>
+  {% endfor %}
+</div>

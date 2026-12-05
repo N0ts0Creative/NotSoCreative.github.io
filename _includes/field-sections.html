@@ -1,0 +1,12 @@
+{% for entry in site.data.sections %}
+  {% assign section = entry.dir | split: '/' | last %}
+  {% case section %}
+    {% when 'recon', 'network-scanning', 'service-enumeration', 'services-attacks', 'pivoting' %}{% assign topic = 'Networking' %}
+    {% when 'web-app', 'web-attacks', 'common-apps' %}{% assign topic = 'Web' %}
+    {% when 'active-directory', 'ad-enumeration', 'lateral-movement' %}{% assign topic = 'Active Directory' %}
+    {% when 'privesc-windows' %}{% assign topic = 'Windows' %}
+    {% when 'privesc-linux' %}{% assign topic = 'Linux' %}
+    {% else %}{% assign topic = entry.title %}
+  {% endcase %}
+  {% include field-card.html entry=entry kind='Methodology' topic=topic index=forloop.index0 %}
+{% endfor %}

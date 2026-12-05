@@ -63,12 +63,17 @@ layout: default
         </div>
       </header>
 
+      {% if page.url == '/methodology/' %}
+        <section class="field-grid field-directory" aria-label="Methodology sections">{% include field-sections.html %}</section>
+      {% endif %}
       <div class="doc-content post-content" id="content">
-        {{ content }}
+        {% assign method_href = '/methodology/' | relative_url | prepend: 'href="' %}
+        {% assign writeup_href = '/writeups/' | relative_url | prepend: 'href="' %}
+        {{ content | replace: 'href="/methodology/', method_href | replace: 'href="/writeups/', writeup_href }}
       </div>
 
       <nav class="pager" aria-label="Previous and next">
-        {% if prev_p %}
+        {% if prev_p and seen %}
           <a class="pager-card prev" href="{{ prev_p.url | relative_url }}">
             <span class="pager-dir">&larr; PREVIOUS</span>
             <strong>{{ prev_p.title }}</strong>

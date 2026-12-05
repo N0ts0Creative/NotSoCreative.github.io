@@ -1,9 +1,11 @@
 <header class="topbar">
   <div class="topbar-inner">
+    {% unless page.url == '/' or page.url == '/404.html' %}
     <button class="icon-btn sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">
       <span></span><span></span><span></span>
     </button>
-    <a class="brand" href="{{ '/' | relative_url }}"><span class="prompt">~/</span>{{ site.title | downcase }}</a>
+    {% endunless %}
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | upcase }}<span class="prompt">_</span></a>
     <nav class="topnav" aria-label="Primary">
       {% for item in site.data.nav %}
         {%- assign active = false -%}
