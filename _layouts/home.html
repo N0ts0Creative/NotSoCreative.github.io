@@ -1,20 +1,32 @@
 ---
 layout: default
 ---
-<div class="field-home">
-  <div class="field-controls"><h1>All fieldnotes</h1><div id="filters" aria-label="Filter fieldnotes" hidden></div></div>
-  <div class="field-grid" id="cards">
-    {% assign labs = site.writeups | sort: 'date' | reverse %}
-    {% for entry in labs %}
-      {% assign topic = entry.platform | default: entry.lab %}
-      {% include field-card.html entry=entry kind='Writeups' topic=topic index=forloop.index0 %}
-    {% endfor %}
-    {% for entry in site.posts %}
-      {% assign topic = entry.categories | first %}
-      {% include field-card.html entry=entry kind='Posts' topic=topic index=forloop.index0 %}
-    {% endfor %}
-    {% include field-sections.html %}
-  </div>
-  <p id="status" role="status"></p>
-</div>
-<script src="{{ '/assets/fieldnotes/index.js' | relative_url }}" defer></script>
+<style>
+  .folder-index { max-width: 1200px; }
+  .folder-index .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .folder-index .field-cover img { aspect-ratio: 3.25; object-fit: cover; }
+  .folder-index .field-copy h2 { margin-top: 0; }
+  .folder-index .field-copy p { margin-bottom: 0; }
+  @media (max-width: 640px) {
+    .folder-index .field-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<section class="field-home folder-index" aria-labelledby="folder-title">
+  <header class="field-controls"><h1 id="folder-title">Fieldnotes</h1></header>
+  <nav class="field-grid" aria-label="Fieldnote folders">
+    <a class="field-card" href="{{ '/methodology/' | relative_url }}">
+      <div class="field-cover"><img src="{{ '/assets/fieldnotes/atlas.webp' | relative_url }}" width="720" height="390" alt=""></div>
+      <div class="field-copy">
+        <h2>Methodology</h2>
+        <p>My CPTS field manual, organized by assessment phase.</p>
+      </div>
+    </a>
+    <a class="field-card" href="{{ '/writeups/' | relative_url }}">
+      <div class="field-cover"><img src="{{ '/assets/fieldnotes/orbital.webp' | relative_url }}" width="720" height="390" alt=""></div>
+      <div class="field-copy">
+        <h2>Writeups</h2>
+        <p>Case notes and findings from labs I’ve solved.</p>
+      </div>
+    </a>
+  </nav>
+</section>
