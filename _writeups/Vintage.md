@@ -37,7 +37,7 @@ $ nmap -sC -sV -oA nmap/scan 10.129.231.205
   5985/tcp open  http          Microsoft HTTPAPI httpd 2.0
 ```
 
-![nxc output showing NTLM:False]({{ '/assets/writeups/vintage/000.webp' | relative_url }})
+![nxc output showing NTLM:False]({{ '/assets/writeups/vintage/img-001-000.png' | relative_url }})
 
 NTLM is disabled (`NTLM:False`), so everything has to go through Kerberos. That means generating a krb5 config and a TGT first.
 
@@ -104,7 +104,7 @@ C.Neri_adm
 L.Bianchi_adm
 ```
 
-![users.txt contents]({{ '/assets/writeups/vintage/004.webp' | relative_url }})
+![users.txt contents]({{ '/assets/writeups/vintage/img-002-004.png' | relative_url }})
 
 **Result:** A clean list of 17 user accounts for spraying later.
 
@@ -114,7 +114,7 @@ L.Bianchi_adm
 
 When a computer account is created as a "pre-Windows 2000 computer," its initial password is the lowercase computer name without the trailing `$`. The [TrustedSec writeup on pre-created computer accounts](https://www.trustedsec.com/blog/diving-into-precreated-computer-accounts/) covers this in detail.
 
-![BloodHound showing FS01 in the PRE-WINDOWS 2000 COMPUTERS group]({{ '/assets/writeups/vintage/005.webp' | relative_url }})
+![BloodHound showing FS01 in the PRE-WINDOWS 2000 COMPUTERS group]({{ '/assets/writeups/vintage/img-002-005.png' | relative_url }})
 
 So for `FS01$`, the password is `fs01`:
 
@@ -176,7 +176,7 @@ export KRB5CCNAME=/tmp/gmsa01.ccache2.ccache
 
 BloodHound shows `svc_sql` is disabled, and `ServiceManagers` has `GenericAll` over it. We can re-enable the account and set an SPN, which makes it Kerberoastable.
 
-![BloodHound showing svc_sql disabled]({{ '/assets/writeups/vintage/010.webp' | relative_url }})
+![BloodHound showing svc_sql disabled]({{ '/assets/writeups/vintage/img-003-010.png' | relative_url }})
 
 ### Re-enabling the Account
 
@@ -234,7 +234,7 @@ SMB  10.129.231.205  445  dc01  [+] vintage.htb\svc_sql:Zer0the0ne
 
 `C.Neri` is a member of **Remote Management Users**, so WinRM access is possible.
 
-![BloodHound showing C.NERI MemberOf Remote Management Users]({{ '/assets/writeups/vintage/013.webp' | relative_url }})
+![BloodHound showing C.NERI MemberOf Remote Management Users]({{ '/assets/writeups/vintage/img-004-013.png' | relative_url }})
 
 ---
 
@@ -412,9 +412,9 @@ Unknown     : Uncr4ck4bl3P4ssW0rd0312
 
 BloodHound shows `c.neri_adm` has `GenericWrite` and `AddSelf` over `DelegatedAdmins`, and that group has `AllowedToAct` on DC01.
 
-![BloodHound showing C.NERI_ADM edges to DelegatedAdmins]({{ '/assets/writeups/vintage/023.webp' | relative_url }})
+![BloodHound showing C.NERI_ADM edges to DelegatedAdmins]({{ '/assets/writeups/vintage/img-010-023.png' | relative_url }})
 
-![BloodHound showing DelegatedAdmins AllowedToAct on DC01]({{ '/assets/writeups/vintage/024.webp' | relative_url }})
+![BloodHound showing DelegatedAdmins AllowedToAct on DC01]({{ '/assets/writeups/vintage/img-010-024.png' | relative_url }})
 
 Trying to add `c.neri_adm` to the group fails because it's already a member. Checking first would have saved a step:
 
