@@ -5,3 +5,9 @@ gem "github-pages", group: :jekyll_plugins
 
 # Needed on Ruby 3+ for `jekyll serve`
 gem "webrick"
+
+gem "csv", "~> 3.3"
+
+gem "bigdecimal", "~> 4.1"
+
+gem "tzinfo-data", "~> 1.2026"
