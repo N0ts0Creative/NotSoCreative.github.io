@@ -1,4 +1,4 @@
-﻿---
+---
 layout: writeup
 title: "Inception"
 subtitle: "From an exposed dompdf version to a WebDAV upload, a Squid proxy into the internal network, and root through a cron-run apt hook."
